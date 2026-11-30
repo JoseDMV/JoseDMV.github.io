@@ -78,13 +78,25 @@ To update a resume, replace its PDF in `public/` using the same filename, then r
 
 The section and UI components use the existing HTML elements as their hosts—for example, `<section appSkills>` and `<button appProjectCard>`. That keeps the page’s semantic structure, CSS selectors, and layout intact without extra wrappers. The visual styles remain in `src/styles.css`.
 
-The production output is a static website and can be served from `dist/`. For GitHub Pages under a repository subpath, set the base path when building:
+## Publishing on GitHub Pages
+
+The website lives at [josedmv.github.io](https://josedmv.github.io/). The [deployment workflow](.github/workflows/deploy-pages.yml) installs dependencies, checks TypeScript, builds Angular, and publishes the contents of `dist/` whenever changes are pushed to `main`. It can also be started manually from the repository’s Actions tab.
+
+For the initial setup:
+
+1. Open the repository’s [Pages settings](https://github.com/JoseDMV/JoseDMV.github.io/settings/pages).
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Commit and push the workflow to `main`, then follow **Deploy landing page** in the [Actions tab](https://github.com/JoseDMV/JoseDMV.github.io/actions).
+
+The workflow publishes the compiled Angular website. Publishing the source branch directly uses GitHub’s default Jekyll build, which displays the README instead of running Angular. There’s no need to commit `dist/` or change the README to fix that.
+
+This repository is a user site, so the workflow uses `/` as its base path. For a different repository hosted under a subpath, update the workflow’s build command accordingly:
 
 ```sh
 npm run build -- --base-href /YOUR-REPOSITORY/
 ```
 
-For a root domain or a `username.github.io` site, use the regular `npm run build` command.
+For a root domain or a `username.github.io` site, use `/` as the base path. The production output can also be served from `dist/` by another static host.
 
 ## Say hello
 
