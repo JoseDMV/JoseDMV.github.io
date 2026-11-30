@@ -1,0 +1,36 @@
+<div class="container header-inner">
+  <a appWordmark (click)="navigate()"></a>
+  <nav [attr.aria-label]="t('Main navigation')" [class.mobile-open]="menuOpen()" id="main-nav">
+    @for (
+      item of [
+        { id: 'skills', label: 'Skills' },
+        { id: 'about', label: 'About' },
+        { id: 'experience', label: 'Experience' },
+        { id: 'projects', label: 'Projects' },
+      ];
+      track item.id
+    ) {
+      <a
+        [href]="'#' + item.id"
+        [class.active]="activeSection() === item.id"
+        [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+        (click)="navigate()"
+        >{{ t(item.label) }}</a
+      >
+    }
+    <a href="#contact" class="mobile-contact" (click)="navigate()">{{ t('Contact') }}</a>
+  </nav>
+  <div class="header-actions">
+    <div appLanguageSwitch></div>
+    <button appThemeToggle></button>
+    <a href="#contact" class="button button-small header-contact">{{ t('Let’s talk') }}</a>
+    <button
+      class="icon-button menu-toggle"
+      aria-controls="main-nav"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="t(menuOpen() ? 'Close navigation' : 'Open navigation')"
+      (click)="menuOpen.set(!menuOpen())"
+      ><app-icon [name]="menuOpen() ? 'close' : 'menu'"
+    /></button>
+  </div>
+</div>

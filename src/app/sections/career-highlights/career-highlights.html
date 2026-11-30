@@ -1,0 +1,8 @@
+<div class="container stats-grid">
+  @for (stat of highlights; track stat.label) {
+    <div class="stat"
+      ><strong>{{ stat.value }}</strong
+      ><span>{{ t(stat.label) }}</span></div
+    >
+  }
+</div>

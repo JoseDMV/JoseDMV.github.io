@@ -1,0 +1,51 @@
+@switch (project().visual) {
+  @case ('bank') {
+    <div class="bank-preview"
+      ><div class="bank-sidebar"
+        ><span class="bank-logo">b<span>.</span></span
+        ><i></i><i></i><i></i><i></i></div
+      ><div class="bank-content"
+        ><span class="preview-label">{{ t('YOUR EVERYDAY, SIMPLIFIED') }}</span
+        ><strong>{{ t('A clearer view of your finances.') }}</strong
+        ><div class="bank-panels"
+          ><div class="balance-preview"
+            ><span>{{ t('Total balance') }}</span
+            ><b>$24,680.00</b
+            ><span class="balance-small">{{ t('Available across your accounts') }}</span></div
+          ><div class="chart-preview"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div
+        ><div class="preview-lines"><i></i><i></i><i></i></div></div
+    ></div>
+  }
+  @case ('design') {
+    <div class="design-preview"
+      ><div class="color-swatches"><i></i><i></i><i></i><i></i><i></i></div
+      ><div class="design-type"
+        >Aa<span>{{ t('Built for consistency.') }}</span></div
+      ><div class="design-controls"
+        ><span class="fake-button">{{ t('Continue') }}</span
+        ><span class="fake-checkbox"><app-icon name="check" /></span
+        ><span class="fake-switch"></span></div
+    ></div>
+  }
+  @case ('identity') {
+    <div class="identity-preview"
+      ><span class="security-ring"><app-icon name="shield" /></span
+      ><strong>{{ t('A trusted connection.') }}</strong
+      ><span class="security-pills"><i></i><i></i><i></i><i></i><i></i><i></i></span
+      ><span class="security-label">{{ t('IDENTITY · ACCESS · CONFIDENCE') }}</span></div
+    >
+  }
+  @default {
+    <div class="system-preview"
+      ><div class="system-top"
+        ><span>{{ project().company }}</span
+        ><span class="system-dots">•••</span></div
+      ><div class="system-tiles"><i></i><i></i><i></i></div
+      ><div class="system-table">
+        @for (row of [1, 2, 3]; track row) {
+          <div><i></i><i></i><i></i><i></i></div>
+        }</div
+    ></div>
+  }
+}
+<span class="illustration-label">{{ t('CONCEPT ILLUSTRATION') }}</span>

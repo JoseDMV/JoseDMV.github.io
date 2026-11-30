@@ -1,0 +1,29 @@
+<div class="container">
+  <div
+    appSectionHeading
+    eyebrow="THE TOOLKIT"
+    title="The right tools."
+    secondaryTitle="A strong foundation."
+    description="Deep frontend experience."
+    descriptionEnd="A perspective that spans the whole stack."
+  ></div>
+  <div class="skills-layout"
+    ><div
+      appSkillTabs
+      [groups]="skillGroups()"
+      [selectedIndex]="activeSkill()"
+      (selectionChanged)="activeSkill.set($event)"
+    ></div>
+    <div appSkillPanel [group]="skillGroups()[activeSkill()]" [index]="activeSkill()"></div
+  ></div>
+  <div class="working-style"
+    ><span class="mono">{{ t('HOW I WORK') }}</span
+    ><div
+      >{{ t('Technical leadership') }}<span>{{ t('·') }}</span
+      >{{ t('Ownership') }}<span>{{ t('·') }}</span
+      >{{ t('Clear communication') }}<span>{{ t('·') }}</span
+      >{{ t('Cross-functional collaboration') }}<span>{{ t('·') }}</span
+      >{{ t('Continuous learning') }}</div
+    ></div
+  >
+</div>

@@ -1,0 +1,18 @@
+<dialog
+  appDialog
+  class="resume-dialog"
+  [open]="resume.isOpen()"
+  closeLabel="Close resume options"
+  (closed)="resume.close()"
+  ><p class="eyebrow">{{ t('TAKE THE DETAILS WITH YOU') }}</p
+  ><h2>{{ t('My resume.') }}</h2
+  ><p class="dialog-description">{{ t('Download my CV in English or Spanish.') }}</p>
+  @for (document of resumes; track document.url) {
+    <a class="resume-option" [href]="document.url" download
+      ><span
+        ><strong>{{ t(document.title) }}</strong
+        ><span>{{ t(document.description) }}</span></span
+      ><app-icon name="download"
+    /></a>
+  }
+</dialog>

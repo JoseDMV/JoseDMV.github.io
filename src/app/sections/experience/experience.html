@@ -1,0 +1,19 @@
+<div class="container"
+  ><div
+    appSectionHeading
+    eyebrow="THE JOURNEY SO FAR"
+    title="A decade of building."
+    description="Different teams. Real-world challenges."
+    descriptionEnd="A consistent commitment to better software."
+  ></div>
+  <div class="timeline">
+    @for (job of experience(); track job.company; let i = $index) {
+      <article
+        appExperienceItem
+        [job]="job"
+        [index]="i"
+        [expanded]="expandedExperience() === i"
+        (toggled)="toggleExperience(i)"
+      ></article>
+    }</div
+></div>

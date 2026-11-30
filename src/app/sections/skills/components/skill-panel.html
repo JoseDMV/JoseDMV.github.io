@@ -1,0 +1,24 @@
+<div class="skill-panel-top"
+  ><h3>{{ group().name }}</h3
+  ><app-icon [name]="index() === 5 ? 'spark' : 'code'" /></div
+><p>{{ group().summary }}</p
+><div class="skill-chips">
+  @for (skill of group().skills; track skill) {
+    <span>{{ skill }}</span>
+  }
+</div>
+@if (index() === 0) {
+  <div class="core-focus"
+    ><span class="tiny-label">{{ t('CORE FOCUS') }}</span
+    ><strong
+      >Angular <span>{{ t('·') }}</span> TypeScript <span>{{ t('·') }}</span>
+      {{ t('Frontend architecture') }}</strong
+    ></div
+  >
+}
+@if (index() === 5) {
+  <div class="core-focus"
+    ><span class="tiny-label">{{ t('CONTINUED LEARNING') }}</span
+    ><strong>{{ t('Applied knowledge & developing expertise') }}</strong></div
+  >
+}

@@ -1,0 +1,16 @@
+<button
+  lang="en"
+  aria-label="English"
+  [attr.aria-pressed]="language() === 'en'"
+  [class.selected]="language() === 'en'"
+  (click)="i18n.setLanguage('en')"
+  >EN</button
+>
+<button
+  lang="es"
+  aria-label="Español"
+  [attr.aria-pressed]="language() === 'es'"
+  [class.selected]="language() === 'es'"
+  (click)="i18n.setLanguage('es')"
+  >ES</button
+>

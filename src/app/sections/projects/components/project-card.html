@@ -1,0 +1,11 @@
+<div appProjectVisual [project]="project()"></div>
+<div class="project-body"
+  ><div class="project-meta"
+    ><span>{{ project().company }}</span
+    ><span>{{ project().category }}</span></div
+  ><h3>{{ project().title }}</h3
+  ><p>{{ project().description }}</p
+  ><div class="project-bottom"
+    ><div appTagList [tags]="project().stack.slice(0, 3)"></div
+    ><span class="project-open"><app-icon name="plus" /></span></div
+></div>

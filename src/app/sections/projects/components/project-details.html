@@ -1,0 +1,23 @@
+<dialog
+  appDialog
+  [open]="project() !== null"
+  closeLabel="Close project details"
+  (closed)="closed.emit()"
+>
+  @if (project(); as details) {
+    <p class="eyebrow">{{ details.company }} · {{ details.category }}</p
+    ><h2>{{ details.title }}</h2
+    ><p class="dialog-description">{{ details.description }}</p
+    ><h3>{{ t('Contributions & features') }}</h3
+    ><ul class="contribution-list">
+      @for (feature of details.features; track feature) {
+        <li>{{ feature }}</li>
+      }</ul
+    ><div appTagList [tags]="details.stack"></div
+    ><p class="dialog-note">{{
+      t(
+        'Professional project · Contribution summary. Source code and live product access are not publicly shared here.'
+      )
+    }}</p>
+  }
+</dialog>

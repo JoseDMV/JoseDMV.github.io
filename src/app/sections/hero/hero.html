@@ -1,0 +1,36 @@
+<div class="hero-content">
+  <div class="eyebrow intro"
+    ><span class="short-line"></span> {{ t('JOSÉ DAVID MAZA VANEGAS') }}</div
+  >
+  <h1
+    >{{ t('Engineering') }}<br />{{ t('digital') }}
+    <span class="accent">{{ t('experiences.') }}</span></h1
+  >
+  <p class="hero-role">{{ t('Senior Software Engineer') }}</p>
+  <p class="hero-description"
+    >{{ t('I turn complex challenges into thoughtful software.') }}<br class="desktop-break" />
+    {{ t('10+ years building scalable platforms, reliable systems,') }}<br class="desktop-break" />
+    {{ t('and interfaces that put people first.') }}</p
+  >
+  <div class="hero-actions"
+    ><a href="#projects" class="button button-primary">{{ t('Explore my work') }}</a
+    ><button class="button button-outline" (click)="resume.open()"
+      ><app-icon name="download" />{{ t('Resume') }}</button
+    ></div
+  >
+  <div class="hero-location"
+    ><app-icon name="pin" /><span
+      >El Salvador <span class="separator">{{ t('/') }}</span>
+      {{ t('Working across borders') }}</span
+    ></div
+  >
+</div>
+<div class="hero-art"><app-architecture [language]="language()" /></div>
+<div class="hero-bottom"
+  ><span class="mono"
+    >{{ t('FRONTEND ARCHITECTURE') }} <span>{{ t('·') }}</span> FULL-STACK <span>{{ t('·') }}</span>
+    {{ t('ENTERPRISE SOLUTIONS') }}</span
+  ><a href="#about" class="scroll-link"
+    ><span class="mouse-icon"></span> {{ t('A little more about me') }}</a
+  ></div
+>

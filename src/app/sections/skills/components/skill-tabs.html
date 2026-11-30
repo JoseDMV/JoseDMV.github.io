@@ -1,0 +1,9 @@
+@for (group of groups(); track group.name; let i = $index) {
+  <button
+    [class.selected]="selectedIndex() === i"
+    [attr.aria-pressed]="selectedIndex() === i"
+    aria-controls="skill-panel"
+    (click)="selectionChanged.emit(i)"
+    >{{ group.name }}<span>{{ group.skills.length }}</span></button
+  >
+}

@@ -1,0 +1,31 @@
+<div class="container"
+  ><p class="eyebrow">{{ t('GOOD THINGS START WITH A CONVERSATION') }}</p
+  ><div class="contact-grid"
+    ><div
+      ><h2
+        >{{ t('Let’s build') }}<br /><span class="accent">{{
+          t('something meaningful.')
+        }}</span></h2
+      ><p
+        >{{ t('Have a complex challenge, a thoughtful project, or a role in mind?') }}<br />{{
+          t('I’d love to hear about it.')
+        }}</p
+      ></div
+    ><div class="contact-actions"
+      ><a class="contact-email" [href]="'mailto:' + email">{{ email }}</a
+      ><button class="copy-email" (click)="copyEmail()"
+        ><app-icon [name]="copyStatus() === 'Email copied' ? 'check' : 'copy'" /><span
+          aria-live="polite"
+          >{{ t(copyStatus()) }}</span
+        ></button
+      ><a class="button button-primary" [href]="'mailto:' + email"
+        ><app-icon name="mail" />{{ t('Start a conversation') }}</a
+      ><button class="resume-contact" (click)="resume.open()"
+        ><app-icon name="download" />{{ t('Get my resume') }}</button
+      ><div appSocialLinks></div></div></div
+  ><div class="contact-meta"
+    ><span><app-icon name="pin" />{{ t('El Salvador, Central America') }}</span
+    ><span>{{ t('English & Spanish') }}</span
+    ><span>{{ t('Enterprise · Frontend architecture · Full-stack') }}</span></div
+  ></div
+>

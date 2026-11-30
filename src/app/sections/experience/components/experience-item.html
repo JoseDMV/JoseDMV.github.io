@@ -1,0 +1,31 @@
+<div class="timeline-date"
+  ><span>{{ job().date }}</span>
+  @if (index() < 2) {
+    <span class="current-label">{{ t('Current') }}</span>
+  }
+</div>
+<div class="timeline-node"></div>
+<div class="job-main"
+  ><button
+    class="job-toggle"
+    (click)="toggled.emit()"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="'job-' + index()"
+    ><span
+      ><span class="job-company">{{ job().company }}</span
+      ><span class="job-role">{{ job().role }}</span></span
+    ><span class="expand-icon"><app-icon [name]="expanded() ? 'minus' : 'plus'" /></span
+  ></button>
+  <p class="job-location">{{ job().location }}</p>
+  <p class="job-description">{{ job().description }}</p>
+  <div [id]="'job-' + index()" [hidden]="!expanded()" class="job-details">
+    @if (job().note) {
+      <p class="assignment-note">{{ job().note }}</p>
+    }
+    <ul>
+      @for (bullet of job().bullets; track bullet) {
+        <li>{{ bullet }}</li>
+      }</ul
+    ><div appTagList [tags]="job().stack"></div
+  ></div>
+</div>

@@ -1,0 +1,32 @@
+<div
+  appSectionHeading
+  eyebrow="SELECTED WORK"
+  title="Built for the real world."
+  description="A selection of enterprise work."
+  descriptionEnd="Practical solutions to meaningful problems."
+></div>
+<div class="filter-bar" role="group" [attr.aria-label]="t('Filter projects')">
+  @for (category of filters; track category) {
+    <button
+      [class.selected]="filter() === category"
+      [attr.aria-pressed]="filter() === category"
+      (click)="filter.set(category)"
+      >{{ t(category) }}</button
+    >
+  }
+</div>
+<p class="sr-only" aria-live="polite">{{ filteredProjects().length }} {{ t('projects shown') }}</p>
+<div class="projects-grid">
+  @for (project of filteredProjects(); track project.title) {
+    <button appProjectCard [project]="project" (selected)="openProject($event)"></button>
+  }
+</div>
+<p class="project-footnote"
+  ><app-icon name="shield" />
+  {{
+    t(
+      'Enterprise projects are presented as contribution summaries. Visuals are original illustrations.'
+    )
+  }}</p
+>
+<app-project-details [project]="selectedProject()" (closed)="selectedProjectId.set(null)" />
