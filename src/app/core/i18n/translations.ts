@@ -45,8 +45,8 @@ export const spanish: Readonly<Record<string, string>> = {
   'My focus is': 'Me especializo en',
   'frontend architecture and full-stack development':
     'arquitectura frontend y desarrollo full-stack',
-  '— from Angular applications and Micro Frontends to backend integrations and digital banking platforms. I care about the details that make software accessible, maintainable, and a pleasure to use.':
-    '— desde aplicaciones Angular y Micro Frontends hasta integraciones backend y plataformas de banca digital. Me importan los detalles que hacen que el software sea accesible, fácil de mantener y agradable de usar.',
+  ' from Angular applications and Micro Frontends to backend integrations and digital banking platforms. I care about the details that make software accessible, maintainable, and a pleasure to use.':
+    ' desde aplicaciones Angular y Micro Frontends hasta integraciones backend y plataformas de banca digital. Me importan los detalles que hacen que el software sea accesible, fácil de mantener y agradable de usar.',
   'Over the past decade, I’ve helped modernize legacy systems, build shared design foundations, and turn complex business requirements into dependable products. Today, I’m also exploring how applied AI can make those products more useful.':
     'Durante la última década, he contribuido a modernizar sistemas heredados, crear bases de diseño compartidas y convertir requisitos de negocio complejos en productos confiables. Hoy también exploro cómo la IA aplicada puede hacer que esos productos sean más útiles.',
   'US-based team experience': 'Experiencia con equipos de EE. UU.',
