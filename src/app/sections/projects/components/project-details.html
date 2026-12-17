@@ -15,8 +15,9 @@
       }</ul
     ><div appTagList [tags]="details.stack"></div
     ><p class="dialog-note">{{
-      t(
-        'Professional project · Contribution summary. Source code and live product access are not publicly shared here.'
+      t(details.visual === 'portfolio-ai'
+        ? 'Personal project · Try Ask David AI using the chat button on this page.'
+        : 'Professional project · Contribution summary. Source code and live product access are not publicly shared here.'
       )
     }}</p>
   }

@@ -9,6 +9,46 @@ export interface Project {
 }
 export const projects: Project[] = [
   {
+    "title": "TreXis · AI chat with enterprise context",
+    "category": "Applied AI",
+    "company": "TreXis",
+    "description": "Hands-on implementation of an AI chatbot using LangChain, retrieval-augmented generation (RAG), and Amazon Bedrock to connect conversational AI with relevant knowledge.",
+    "stack": [
+      "LangChain",
+      "RAG",
+      "Amazon Bedrock"
+    ],
+    "features": [
+      "AI chatbot implementation within the TreXis engagement",
+      "LangChain integration for conversational AI workflows",
+      "Retrieval-augmented generation to provide relevant context to the model",
+      "Amazon Bedrock integration for model-backed responses"
+    ],
+    "visual": "trexis-ai"
+  },
+  {
+    "title": "Ask David AI · The portfolio in conversation",
+    "category": "Applied AI",
+    "company": "Personal project",
+    "description": "A bilingual assistant that turns this portfolio into a conversation, combining an Angular interface with a secure Cloudflare backend and Google Gemini.",
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "Google Gemini",
+      "Cloudflare Workers",
+      "Turnstile"
+    ],
+    "features": [
+      "Responsive, accessible chat with conversation history and approved contact links",
+      "Curated public knowledge and a system prompt grounded in portfolio facts",
+      "Server-side Gemini integration behind a modular provider interface",
+      "Turnstile verification, input validation, request limits, and protected API secrets",
+      "Smooth conversation scrolling, return-to-latest control, and outside-click dismissal",
+      "Full-context prompting from portfolio data; this assistant does not use vector-based RAG"
+    ],
+    "visual": "portfolio-ai"
+  },
+  {
     title: 'Digital banking, reimagined.',
     category: 'FinTech',
     company: 'TreXis',
@@ -143,8 +183,9 @@ export const experience = [
       'Building canonical components, design tokens, and reusable libraries.',
       'Improving accessibility, performance, identity integration, and production reliability.',
       'Expanding into backend and DevOps responsibilities after the first year at TreXis.',
+      'Implementing an AI chatbot using LangChain, RAG, and Amazon Bedrock.',
     ],
-    stack: ['Angular', 'TypeScript', 'GraphQL', 'Nx', 'Module Federation', 'Jest'],
+    stack: ['Angular', 'TypeScript', 'GraphQL', 'Nx', 'Module Federation', 'Jest', 'LangChain', 'RAG', 'Amazon Bedrock'],
   },
   {
     company: 'Cloudsa LLC',
@@ -224,7 +265,7 @@ export const professionalContext = {
   roleEvolution: 'David worked as a full-stack engineer at TreXis and Cloudsa, contributing to frontend, backend, and DevOps across multiple projects, including TreXis. He began taking on the broader frontend, backend, and DevOps responsibilities approximately one year after starting his TreXis work in June 2021 (around mid-2022). This is an approximate responsibility timeline, not an exact promotion or direct-hire date.',
   projectScope: 'Some Cloudsa projects were temporary or project-based. TreXis was part of this overlapping work. Technology experience is confirmed across these assignments; not every language or tool is attributed to every individual project.',
   backend: 'Professional backend experience includes C# / .NET, PHP, Java with Spring Boot, and Python. In later projects, including the period of TreXis work, David also worked with Java / Spring Boot and Python. Python was used for backend and AI development; it is not limited to foundational knowledge.',
-  appliedAi: 'David has hands-on Python experience in AI development in addition to backend engineering. LLM integration, prompts, RAG, embeddings, vector databases, agents, tool calling, LangChain/LangGraph and evaluation remain part of his listed knowledge and continued learning; the owner has not specified a production AI product, its scale, certifications, or mastery of every listed AI framework.',
+  appliedAi: 'David has hands-on professional AI implementation experience: he implemented an AI chatbot in the TreXis engagement using LangChain, retrieval-augmented generation (RAG), and Amazon Bedrock. He also used Python for backend and AI development across assignments. His personal Ask David AI portfolio assistant uses Angular, Google Gemini, and Cloudflare Workers, with curated public knowledge, full-context prompting, conversation management, Turnstile verification, and server-side validation and quotas. These are two distinct implementations: TreXis uses RAG; the portfolio assistant uses full-context prompting without a vector database. The TreXis project implementation details, dates, model IDs, data sources, vector database, scale, performance metrics, and certifications are not specified. Do not invent those details or equate experience with certification or mastery of every listed AI framework.',
   devOpsTools: [
     'Amazon EC2', 'Amazon VPC', 'Amazon S3', 'AWS IAM', 'AWS EKS', 'AWS ECR',
     'AWS Lambda', 'AWS CloudWatch', 'AWS RDS', 'AWS Secrets Manager',
@@ -339,8 +380,10 @@ export const skillGroups = [
   },
   {
     name: 'Applied AI',
-    summary: 'Hands-on Python and AI development, complemented by continued learning.',
+    summary: 'AI chatbot implementation with LangChain, RAG, Amazon Bedrock, and Google Gemini.',
     skills: [
+      'Amazon Bedrock',
+      'Google Gemini',
       'LLM Integration',
       'Prompt Engineering',
       'OpenAI APIs',
@@ -380,7 +423,7 @@ export const expertise = [
   {
     icon: 'spark',
     name: 'Applied AI',
-    text: 'Expanding into LLM integrations, intelligent automation, and AI-powered applications.',
+    text: 'Building AI chatbots with LangChain, RAG, and Amazon Bedrock, plus a Gemini-powered portfolio assistant.',
   },
   {
     icon: 'shield',

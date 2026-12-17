@@ -18,6 +18,7 @@ export class ProjectsComponent {
   protected readonly t = this.i18n.translate;
   protected readonly filters = [
     'All work',
+    'Applied AI',
     'FinTech',
     'Design systems',
     'Enterprise',

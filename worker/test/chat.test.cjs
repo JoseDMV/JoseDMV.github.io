@@ -209,3 +209,10 @@ test('knowledge includes the full approved DevOps toolkit and preserves attribut
   assert.match(knowledge, /not every language or tool is attributed to every individual project/);
   assert.match(knowledge, /Specific deployments, dates per tool, and infrastructure ownership are not specified/);
 });
+
+test('knowledge distinguishes the confirmed TreXis RAG chatbot from the portfolio implementation', () => {
+  assert.match(knowledge, /implemented an AI chatbot in the TreXis engagement using LangChain, retrieval-augmented generation \(RAG\), and Amazon Bedrock/);
+  assert.match(knowledge, /TreXis uses RAG; the portfolio assistant uses full-context prompting without a vector database/);
+  assert.match(knowledge, /TreXis project implementation details, dates, model IDs, data sources, vector database, scale, performance metrics, and certifications are not specified/);
+  assert(!knowledge.includes('the owner has not specified a production AI product'));
+});

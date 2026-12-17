@@ -35,6 +35,24 @@
       ><span class="security-label">{{ t('IDENTITY · ACCESS · CONFIDENCE') }}</span></div
     >
   }
+  @case ('trexis-ai') {
+    <div class="ai-project-preview">
+      <app-icon name="spark" />
+      <strong>LangChain · RAG</strong>
+      <div class="ai-project-flow"><span>{{ t('Question') }}</span><span aria-hidden="true">→</span><span>{{ t('Retrieval') }}</span></div>
+      <div class="ai-project-model">Amazon Bedrock</div>
+      <span>{{ t('Context-aware conversation') }}</span>
+    </div>
+  }
+  @case ('portfolio-ai') {
+    <div class="ai-project-preview">
+      <app-icon name="spark" />
+      <strong>Ask David AI</strong>
+      <div class="ai-project-flow"><span>Angular</span><span aria-hidden="true">→</span><span>Cloudflare</span></div>
+      <div class="ai-project-model">Google Gemini</div>
+      <span>{{ t('Curated portfolio knowledge') }}</span>
+    </div>
+  }
   @default {
     <div class="system-preview"
       ><div class="system-top"
