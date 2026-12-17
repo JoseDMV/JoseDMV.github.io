@@ -1,0 +1,58 @@
+<button #launcher class="ai-launcher" aria-haspopup="dialog" aria-controls="ask-david-panel" [attr.aria-expanded]="opened()" (click)="open()">
+  <app-icon name="spark" /><span>{{ copy().label }}</span><span class="ai-launcher-dot" aria-hidden="true"></span>
+</button>
+<dialog #panel id="ask-david-panel" class="ai-panel" aria-labelledby="ai-title" [style.--ai-viewport]="viewportHeight()" [style.--ai-keyboard-bottom]="keyboardBottom()" (close)="onClose()" (pointerdown)="onPointerDown($event)" (click)="onBackdropClick($event)">
+  <header class="ai-header">
+    <span class="ai-avatar" aria-hidden="true"><app-icon name="spark" /></span>
+    <div><h2 id="ai-title">{{ copy().label }} <span class="ai-badge">AI</span></h2><p>{{ copy().subtitle }}</p></div>
+    <button class="icon-button" [attr.aria-label]="copy().reset" (click)="reset()"><app-icon name="refresh" /></button>
+    <button class="icon-button" [attr.aria-label]="copy().close" (click)="close()"><app-icon name="close" /></button>
+  </header>
+  <div class="ai-thread-shell">
+  <div #thread id="ai-thread" class="ai-thread" (scroll)="onScroll()" (wheel)="onReadingIntent()" (touchstart)="onReadingIntent()" (pointerdown)="onReadingIntent()" (keydown)="onThreadKey($event)" role="region" [attr.aria-label]="copy().label" tabindex="0" [attr.aria-busy]="pending()">
+    @if (!messages().length) {
+      <div class="ai-welcome"><p class="ai-kicker">{{ copy().kicker }}</p><h3>{{ copy().intro }}</h3><p>{{ copy().welcome }}</p></div>
+      <div class="ai-suggestions">
+        @for (suggestion of copy().suggestions; track suggestion) {
+          <button (click)="suggest(suggestion)" [disabled]="pending() || !configured() || cooldown() > 0">{{ suggestion }}<span aria-hidden="true">↗</span></button>
+        }
+      </div>
+    }
+    @for (message of renderedMessages(); track $index) {
+      <article class="ai-message" [class.ai-user]="message.role === 'user'">
+        <span class="ai-speaker">{{ message.role === 'user' ? copy().you : copy().label }}</span>
+        <p>@for (part of message.parts; track $index) {
+          @if (part.href) {<a [href]="part.href" [attr.target]="part.newTab ? '_blank' : null" [attr.rel]="part.newTab ? 'noopener noreferrer' : null" (click)="onAnswerLink(part.href)">{{ part.text }}</a>}
+          @else {<ng-container>{{ part.text }}</ng-container>}
+        }</p>
+      </article>
+    }
+    @if (pending()) { <p class="ai-thinking"><span aria-hidden="true">● ● ●</span> {{ copy().thinking }}</p> }
+    @if (references().length && !pending()) {
+      <div class="ai-sources"><p>{{ copy().sources }}</p>
+        @for (source of references(); track source.id) { <a [href]="source.url" (click)="close()">{{ source.label }}</a> }
+      </div>
+    }
+  </div>
+  @if (showLatest()) {
+    <button type="button" class="ai-latest" aria-controls="ai-thread" (click)="goToLatest()"><span aria-hidden="true">↓</span>{{ copy().latest }}</button>
+  }
+  </div>
+  <div class="ai-status" aria-live="polite" aria-atomic="true">
+    @if (error()) { <p>{{ error() }}</p> }
+    @if (cooldown()) { <p aria-live="off">{{ copy().wait }} {{ cooldown() }} {{ copy().seconds }}.</p> }
+    @if (failed()) { <button class="ai-retry" (click)="send(true)" [disabled]="pending() || !token() || cooldown() > 0">{{ copy().retry }}</button> }
+  </div>
+  <div #verification class="ai-verification" [hidden]="!configured()"></div>
+  @if (!configured()) { <p class="ai-unavailable" role="status">{{ copy().unavailable }}</p> }
+  <form class="ai-composer" (submit)="$event.preventDefault(); send()">
+    <label class="sr-only" for="ai-question">{{ copy().input }}</label>
+    <div class="ai-input-row">
+      <textarea #composer id="ai-question" rows="2" maxlength="1000" [placeholder]="copy().placeholder" [value]="draft()" (input)="draft.set(composer.value)" (keydown)="onKey($event)" [disabled]="pending() || !configured()" aria-describedby="ai-privacy ai-count"></textarea>
+      <button type="submit" class="ai-send" [attr.aria-label]="copy().send" [disabled]="pending() || !configured() || !draft().trim() || !token() || cooldown() > 0"><app-icon name="arrow-up" /></button>
+    </div>
+    <span id="ai-count" class="ai-count">{{ draft().length }}/1000 {{ copy().remaining }}</span>
+    <p id="ai-privacy" class="ai-privacy">{{ copy().disclaimer }} <a href="#contact" (click)="close()">{{ copy().contact }} <span aria-hidden="true">↗</span></a></p>
+  </form>
+  <span class="sr-only" aria-live="polite" aria-atomic="true">{{ announcement() }}</span>
+</dialog>

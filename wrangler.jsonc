@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ask-david-api",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": {
+    "command": "npm run ai:knowledge"
+  },
+  "vars": {
+    "AI_PROVIDER": "gemini",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "CHAT_ENABLED": "true",
+    "ENVIRONMENT": "production",
+    "ALLOWED_ORIGINS": "https://josedmv.github.io"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTAS",
+        "class_name": "ChatQuota"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "ChatQuota"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}

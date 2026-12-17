@@ -1,0 +1,26 @@
+export const chatCopy = {
+  en: {
+    latest: 'Back to latest', label: 'Ask David AI', subtitle: 'A little context. A better conversation.', close: 'Close assistant', reset: 'Clear conversation',
+    welcome: "Hi! I'm David's AI portfolio assistant. Ask me about his experience, projects, or technical skills.",
+    intro: 'Get to know the engineer behind the work.', kicker: 'YOUR GUIDE TO DAVID’S WORK',
+    suggestions: ["What's David's experience in digital banking?", 'What backend technologies does he know?', 'Tell me about his DevOps experience', 'What AI skills does he have?', 'How can I contact him?'],
+    placeholder: 'What would you like to know?', input: 'Your question about David', send: 'Send question', thinking: 'Finding the details…',
+    disclaimer: 'AI can make mistakes. Avoid sensitive information. Questions are sent to Google Gemini; free-tier content may be used to improve Google’s products.',
+    contact: 'Contact David', unavailable: 'The assistant is not configured yet. You can explore the portfolio or contact David directly.',
+    error: 'I couldn’t get an answer. Your question is saved. Please try again.', busy: 'The assistant has reached a request limit. Please wait before retrying.',
+    challenge: 'Complete the verification below to send your question.', challengeError: 'Verification could not load. Check your connection or use the contact link.',
+    retry: 'Retry question', you: 'You', sources: 'Explore the portfolio', cleared: 'Conversation cleared.', remaining: 'characters', wait: 'Try again in', seconds: 'seconds',
+  },
+  es: {
+    latest: 'Volver al final', label: 'Ask David AI', subtitle: 'Un poco de contexto. Una mejor conversación.', close: 'Cerrar asistente', reset: 'Borrar conversación',
+    welcome: '¡Hola! Soy el asistente de IA del portafolio de David. Pregúntame sobre su experiencia, proyectos o conocimientos técnicos.',
+    intro: 'Conoce al ingeniero detrás del trabajo.', kicker: 'TU GUÍA DEL TRABAJO DE DAVID',
+    suggestions: ['¿Qué experiencia tiene David en banca digital?', '¿Qué tecnologías backend conoce?', 'Cuéntame sobre su experiencia en DevOps', '¿Qué conocimientos de IA tiene?', '¿Cómo puedo contactarlo?'],
+    placeholder: '¿Qué te gustaría saber?', input: 'Tu pregunta sobre David', send: 'Enviar pregunta', thinking: 'Buscando los detalles…',
+    disclaimer: 'La IA puede equivocarse. Evita información sensible. Las preguntas se envían a Google Gemini; el contenido del nivel gratuito puede usarse para mejorar sus productos.',
+    contact: 'Contactar a David', unavailable: 'El asistente aún no está configurado. Puedes explorar el portafolio o contactar a David directamente.',
+    error: 'No pude obtener una respuesta. Tu pregunta está guardada. Inténtalo de nuevo.', busy: 'El asistente alcanzó un límite de solicitudes. Espera antes de reintentar.',
+    challenge: 'Completa la verificación para enviar tu pregunta.', challengeError: 'No se pudo cargar la verificación. Revisa tu conexión o usa el enlace de contacto.',
+    retry: 'Reintentar pregunta', you: 'Tú', sources: 'Explorar el portafolio', cleared: 'Conversación borrada.', remaining: 'caracteres', wait: 'Reintenta en', seconds: 'segundos',
+  },
+} as const;

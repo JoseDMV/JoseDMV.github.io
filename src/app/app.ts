@@ -1,3 +1,5 @@
+import { BackToTopComponent } from './shared/back-to-top/back-to-top';
+import { AskDavidComponent } from './shared/ask-david/ask-david';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeaderComponent } from './layout/header/header';
 import { FooterComponent } from './layout/footer/footer';
@@ -15,6 +17,8 @@ import { SkipLinkComponent } from './shared/skip-link/skip-link';
 @Component({
   selector: 'app-root',
   imports: [
+    AskDavidComponent,
+    BackToTopComponent,
     HeaderComponent,
     FooterComponent,
     AboutComponent,

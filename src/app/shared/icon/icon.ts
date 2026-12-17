@@ -20,6 +20,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export class Icon {
   name = input('code');
   paths: Record<string, string> = {
+    'arrow-up': 'M12 19V5m-6 6 6-6 6 6',
+    refresh: 'M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1',
     code: 'm8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',
     layers: 'm12 3 10 6-10 6L2 9l10-6ZM2 13l10 6 10-6M2 17l10 6 10-6',
     server: 'M4 3h16v7H4zM4 14h16v7H4zM7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6',

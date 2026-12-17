@@ -1,0 +1,9 @@
+{
+  "name": "ask-david-api",
+  "private": true,
+  "description": "Worker boundary for cf dev; tools are installed from the repository root.",
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  },
+  "type": "module"
+}

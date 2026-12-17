@@ -2,6 +2,14 @@ export type Language = 'en' | 'es';
 
 /** English is the source language. Product, company, and technology names stay intact. */
 export const spanish: Readonly<Record<string, string>> = {
+  'Back to top': 'Volver arriba',
+  "Full-Stack Engineer": "Ingeniero Full-Stack",
+  "Building a modern digital banking platform across frontend, backend, and DevOps, with Angular and composable frontend architecture.": "Desarrollo de una plataforma moderna de banca digital con responsabilidades de frontend, backend y DevOps, usando Angular y arquitectura frontend componible.",
+  "Expanding into backend and DevOps responsibilities after the first year at TreXis.": "Ampliación de responsabilidades hacia backend y DevOps después del primer año en TreXis.",
+  "Contributing to frontend, backend, and DevOps work across multiple projects, including temporary assignments and the TreXis engagement.": "Trabajo de frontend, backend y DevOps en múltiples proyectos, incluidas asignaciones temporales y el proyecto de TreXis.",
+  "Building and integrating backend services with C# / .NET, PHP, Java / Spring Boot, and Python across project assignments.": "Desarrollo e integración de servicios backend con C# / .NET, PHP, Java / Spring Boot y Python en diferentes proyectos.",
+  "Using Python for backend and applied AI development.": "Uso de Python para desarrollo backend y de inteligencia artificial aplicada.",
+  "Hands-on Python and AI development, complemented by continued learning.": "Experiencia práctica en desarrollo con Python e inteligencia artificial, complementada con aprendizaje continuo.",
   'Skip to content': 'Saltar al contenido',
   'David Maza home': 'David Maza · Inicio',
   'Main navigation': 'Navegación principal',

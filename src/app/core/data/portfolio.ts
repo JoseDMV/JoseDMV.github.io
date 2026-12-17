@@ -131,34 +131,36 @@ export const projects: Project[] = [
 export const experience = [
   {
     company: 'TreXis',
-    role: 'Senior Frontend Developer',
+    role: 'Full-Stack Engineer',
     date: 'Jun 2021 — Present',
     location: 'United States · Remote',
     note: 'Long-term assignment through Cloudsa',
     description:
-      'Building a modern digital banking platform with Angular, TypeScript, and composable frontend architecture.',
+      'Building a modern digital banking platform across frontend, backend, and DevOps, with Angular and composable frontend architecture.',
     bullets: [
       'Migrating from Backbase to a custom digital banking platform.',
       'Implementing Micro Frontends, GraphQL integrations, and reactive state management.',
       'Building canonical components, design tokens, and reusable libraries.',
       'Improving accessibility, performance, identity integration, and production reliability.',
+      'Expanding into backend and DevOps responsibilities after the first year at TreXis.',
     ],
     stack: ['Angular', 'TypeScript', 'GraphQL', 'Nx', 'Module Federation', 'Jest'],
   },
   {
     company: 'Cloudsa LLC',
-    role: 'Full-Stack Developer',
+    role: 'Full-Stack Engineer',
     date: 'Jun 2021 — Present',
     location: 'United States · Remote · Project-based',
     note: 'Includes the TreXis assignment above',
     description:
-      'Contributing to enterprise projects through an international software outsourcing company.',
+      'Contributing to frontend, backend, and DevOps work across multiple projects, including temporary assignments and the TreXis engagement.',
     bullets: [
       'Developing responsive applications with Angular and React.',
-      'Building and integrating C# / ASP.NET Core Web APIs.',
+      'Building and integrating backend services with C# / .NET, PHP, Java / Spring Boot, and Python across project assignments.',
+      'Using Python for backend and applied AI development.',
       'Working with SQL Server, Entity Framework Core, Docker, and Azure DevOps CI/CD.',
     ],
-    stack: ['Angular', 'React', 'C#', '.NET', 'SQL Server', 'Docker'],
+    stack: ['Angular', 'React', 'C#', '.NET', 'PHP', 'Java', 'Spring Boot', 'Python', 'SQL Server', 'Docker'],
   },
   {
     company: 'Skycom',
@@ -217,6 +219,21 @@ export const experience = [
     stack: ['Visual Basic', 'JavaScript', 'MySQL', 'HTML', 'CSS'],
   },
 ];
+/** Owner-confirmed scope; tool knowledge does not imply ownership of every deployment. */
+export const professionalContext = {
+  roleEvolution: 'David worked as a full-stack engineer at TreXis and Cloudsa, contributing to frontend, backend, and DevOps across multiple projects, including TreXis. He began taking on the broader frontend, backend, and DevOps responsibilities approximately one year after starting his TreXis work in June 2021 (around mid-2022). This is an approximate responsibility timeline, not an exact promotion or direct-hire date.',
+  projectScope: 'Some Cloudsa projects were temporary or project-based. TreXis was part of this overlapping work. Technology experience is confirmed across these assignments; not every language or tool is attributed to every individual project.',
+  backend: 'Professional backend experience includes C# / .NET, PHP, Java with Spring Boot, and Python. In later projects, including the period of TreXis work, David also worked with Java / Spring Boot and Python. Python was used for backend and AI development; it is not limited to foundational knowledge.',
+  appliedAi: 'David has hands-on Python experience in AI development in addition to backend engineering. LLM integration, prompts, RAG, embeddings, vector databases, agents, tool calling, LangChain/LangGraph and evaluation remain part of his listed knowledge and continued learning; the owner has not specified a production AI product, its scale, certifications, or mastery of every listed AI framework.',
+  devOpsTools: [
+    'Amazon EC2', 'Amazon VPC', 'Amazon S3', 'AWS IAM', 'AWS EKS', 'AWS ECR',
+    'AWS Lambda', 'AWS CloudWatch', 'AWS RDS', 'AWS Secrets Manager',
+    'AWS Route 53', 'AWS ALB / NLB', 'Jenkins', 'CI/CD', 'SonarQube',
+    'Vault', 'Docker', 'Kubernetes', 'Helm', 'Terraform',
+  ],
+  devOpsScope: 'David performed DevOps work alongside frontend and backend responsibilities across multiple projects, including TreXis. He learned to use the listed tools through this broader work and learning. Do not describe all DevOps experience as purely theoretical, but do not infer that every tool was deployed at TreXis, used equally deeply, or owned by David in production. Specific deployments, dates per tool, and infrastructure ownership are not specified.',
+} as const;
+
 export const skillGroups = [
   {
     name: 'Frontend',
@@ -272,7 +289,9 @@ export const skillGroups = [
       'MariaDB',
       'MongoDB',
       'SQL',
-      'Python · foundational',
+      'Java',
+      'Spring Boot',
+      'Python',
     ],
   },
   {
@@ -296,7 +315,7 @@ export const skillGroups = [
     name: 'DevOps & quality',
     summary: 'A practical focus on delivery, reliability, and maintainability.',
     skills: [
-      'Docker',
+      ...professionalContext.devOpsTools,
       'Azure DevOps',
       'GitLab CI/CD',
       'Git',
@@ -306,7 +325,6 @@ export const skillGroups = [
       'Linux',
       'Visual Studio',
       'VS Code',
-      'SonarQube',
       'Jest',
       'Unit Testing',
       'Integration Testing',
@@ -321,7 +339,7 @@ export const skillGroups = [
   },
   {
     name: 'Applied AI',
-    summary: 'Developing expertise through applied knowledge and continued learning.',
+    summary: 'Hands-on Python and AI development, complemented by continued learning.',
     skills: [
       'LLM Integration',
       'Prompt Engineering',

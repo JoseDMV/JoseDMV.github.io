@@ -35,8 +35,17 @@ jobs:
       - name: Check TypeScript
         run: npm run check
 
+      - name: Test assistant
+        run: npm test
+
       - name: Build landing page
+        env:
+          CHAT_API_URL: ${{ vars.CHAT_API_URL }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: npm run build -- --base-href /
+
+      - name: Check public output for credentials
+        run: npm run test:secrets
 
       - name: Upload built website
         uses: actions/upload-pages-artifact@v4
